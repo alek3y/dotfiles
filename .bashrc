@@ -5,10 +5,11 @@
 #
 # This is ale's ~/.bashrc
 
-if command -v tmux &> /dev/null \
-	&& [ -z "$TMUX" ] \
-	&& [ -z "$VSCODE_GIT_ASKPASS_NODE" ] \
-	&& [[ "$-" =~ i ]]
+if [[ "$-" =~ i ]] \
+	&& command -v tmux &> /dev/null \
+	&& [[ -z "$TMUX" ]] \
+	&& [[ "$TERM_PROGRAM" != "vscode" ]] \
+	&& [[ -z "$VSCODE_PID" ]]
 then
 	exec tmux
 fi
