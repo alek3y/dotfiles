@@ -1,6 +1,8 @@
 [core]
 	editor = vim
 	pager = less -X
+[init]
+	defaultBranch = main
 [receive]
 	denyCurrentBranch = updateInstead
 [credential]
